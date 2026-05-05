@@ -1,0 +1,450 @@
+/**
+ * PIIP Score d'Employabilité - Styles CSS
+ */
+
+/* === CONTENEUR PRINCIPAL === */
+.piip-score-container {
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    color: white;
+    margin: 20px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.piip-score-container h2 {
+    margin-top: 0;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+/* === JAUGE VISUELLE === */
+.piip-score-jauge {
+    position: relative;
+    display: inline-block;
+    margin: 20px 0;
+}
+
+.piip-score-jauge canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+}
+
+/* Affichage du score au centre de la jauge */
+.piip-score-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 50%;
+    padding: 20px;
+    min-width: 100px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.score-number {
+    display: block;
+    font-size: 48px;
+    font-weight: 700;
+    color: #667eea;
+}
+
+.score-max {
+    display: block;
+    font-size: 16px;
+    color: #999;
+    font-weight: 500;
+}
+
+/* === INFORMATIONS === */
+.piip-score-date {
+    font-size: 14px;
+    margin-top: 15px;
+    color: rgba(255, 255, 255, 0.9);
+    font-style: italic;
+}
+
+/* === BOUTONS === */
+.piip-recalc-btn {
+    background: white;
+    color: #667eea;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.piip-recalc-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.piip-recalc-btn:active {
+    transform: translateY(0);
+}
+
+.piip-recalc-btn.loading {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* === HISTORIQUE === */
+.piip-history-container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+.piip-history-container h3 {
+    color: #667eea;
+    margin-top: 0;
+    margin-bottom: 30px;
+    font-size: 22px;
+}
+
+#history-chart-container {
+    margin: 30px 0;
+    position: relative;
+    height: 300px;
+}
+
+#history-chart-container canvas {
+    max-width: 100%;
+}
+
+/* === TABLE D'HISTORIQUE === */
+.piip-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+.piip-history-table thead {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #667eea;
+}
+
+.piip-history-table th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #667eea;
+}
+
+.piip-history-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.piip-history-table tr:hover {
+    background-color: #f8f9fa;
+}
+
+.view-details {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.3s ease;
+}
+
+.view-details:hover {
+    background: #764ba2;
+}
+
+/* === CONSEILS PERSONNALISÉS === */
+.piip-conseils-container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+.piip-conseils-container h3 {
+    color: #667eea;
+    margin-top: 0;
+    margin-bottom: 30px;
+    font-size: 22px;
+}
+
+.piip-conseils-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.piip-conseil-card {
+    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    border-left: 4px solid #667eea;
+    padding: 20px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.piip-conseil-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+    border-left-color: #764ba2;
+}
+
+.piip-conseil-card h4 {
+    margin: 0 0 15px 0;
+    color: #667eea;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.piip-conseil-card ul {
+    margin: 0;
+    padding-left: 20px;
+    list-style-position: inside;
+}
+
+.piip-conseil-card li {
+    margin: 8px 0;
+    line-height: 1.5;
+    color: #555;
+    font-size: 14px;
+}
+
+.piip-conseil-card li:before {
+    content: "→ ";
+    color: #667eea;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+/* === MODAL DÉTAILS === */
+.piip-details-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.piip-details-modal.active {
+    display: flex;
+}
+
+.piip-details-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.piip-details-content h4 {
+    color: #667eea;
+    margin-top: 0;
+}
+
+.piip-details-content .close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    cursor: pointer;
+    font-size: 24px;
+    color: #999;
+    transition: color 0.3s;
+}
+
+.piip-details-content .close:hover {
+    color: #333;
+}
+
+.piip-detail-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.piip-detail-label {
+    font-weight: 600;
+    color: #667eea;
+}
+
+.piip-detail-value {
+    color: #333;
+}
+
+/* === BADGES DE SCORE === */
+.score-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 14px;
+    margin: 5px;
+}
+
+.score-badge.faible {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.score-badge.moyen {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.score-badge.bon {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.score-badge.excellent {
+    background: #e0f2f1;
+    color: #00796b;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .piip-score-container {
+        padding: 20px;
+    }
+    
+    .piip-conseils-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .piip-history-table {
+        font-size: 12px;
+    }
+    
+    .piip-history-table th,
+    .piip-history-table td {
+        padding: 10px 5px;
+    }
+    
+    .score-number {
+        font-size: 36px;
+    }
+    
+    .piip-score-value {
+        min-width: 80px;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .piip-score-container {
+        padding: 15px;
+    }
+    
+    .piip-detailscontent {
+        width: 95%;
+        padding: 20px;
+    }
+    
+    .score-number {
+        font-size: 28px;
+    }
+    
+    .score-max {
+        font-size: 12px;
+    }
+}
+
+/* === ANIMATIONS === */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.piip-loading {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.piip-conseil-card {
+    animation: slideInUp 0.5s ease-out;
+}
+
+/* === NOTIFICATIONS === */
+.piip-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 16px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    color: white;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: slideInRight 0.3s ease-out;
+}
+
+.piip-notification-success {
+    background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+}
+
+.piip-notification-error {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+.piip-notification-warning {
+    background: linear-gradient(135deg, #f5a623 0%, #e67e22 100%);
+}
+
+.piip-notification-info {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .piip-notification {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        text-align: center;
+    }
+}

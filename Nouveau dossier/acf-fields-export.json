@@ -1,0 +1,306 @@
+[
+  {
+    "key": "group_piip_employabilite",
+    "title": "Profil d'Employabilité",
+    "fields": [
+      {
+        "key": "field_competences",
+        "label": "Compétences Techniques",
+        "name": "competences",
+        "type": "repeater",
+        "instructions": "Ajoutez vos compétences principales avec leur niveau",
+        "collapsed": "field_competence_name",
+        "button_label": "Ajouter une compétence",
+        "sub_fields": [
+          {
+            "key": "field_competence_name",
+            "label": "Compétence",
+            "name": "competence",
+            "type": "text",
+            "required": 1
+          },
+          {
+            "key": "field_competence_niveau",
+            "label": "Niveau (1-5)",
+            "name": "niveau",
+            "type": "range",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "default_value": 3
+          }
+        ]
+      },
+      {
+        "key": "field_experience",
+        "label": "Expérience Professionnelle",
+        "name": "experience",
+        "type": "repeater",
+        "instructions": "Listez vos expériences professionnelles",
+        "collapsed": "field_exp_titre",
+        "button_label": "Ajouter une expérience",
+        "sub_fields": [
+          {
+            "key": "field_exp_titre",
+            "label": "Titre du poste",
+            "name": "titre",
+            "type": "text",
+            "required": 1
+          },
+          {
+            "key": "field_exp_entreprise",
+            "label": "Entreprise",
+            "name": "entreprise",
+            "type": "text"
+          },
+          {
+            "key": "field_exp_date_debut",
+            "label": "Date de début",
+            "name": "date_debut",
+            "type": "date_picker",
+            "required": 1
+          },
+          {
+            "key": "field_exp_date_fin",
+            "label": "Date de fin (laisser vide si en cours)",
+            "name": "date_fin",
+            "type": "date_picker"
+          },
+          {
+            "key": "field_exp_niveau",
+            "label": "Niveau (pour la pondération)",
+            "name": "niveau",
+            "type": "select",
+            "choices": {
+              "junior": "Junior",
+              "confirme": "Confirmé",
+              "senior": "Sénior"
+            }
+          },
+          {
+            "key": "field_exp_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea"
+          }
+        ]
+      },
+      {
+        "key": "field_formations",
+        "label": "Formations et Diplômes",
+        "name": "formations",
+        "type": "repeater",
+        "instructions": "Listez vos formations académiques",
+        "collapsed": "field_formation_titre",
+        "button_label": "Ajouter une formation",
+        "sub_fields": [
+          {
+            "key": "field_formation_titre",
+            "label": "Intitulé de la formation",
+            "name": "titre",
+            "type": "text",
+            "required": 1
+          },
+          {
+            "key": "field_formation_niveau",
+            "label": "Niveau d'étude",
+            "name": "niveau",
+            "type": "select",
+            "choices": {
+              "bac": "Baccalauréat",
+              "bac+2": "BAC+2 (BTS, DUT)",
+              "bac+3": "BAC+3 (Licence)",
+              "bac+5": "BAC+5 (Master)",
+              "doctorat": "Doctorat"
+            },
+            "required": 1
+          },
+          {
+            "key": "field_formation_etablissement",
+            "label": "Établissement",
+            "name": "etablissement",
+            "type": "text"
+          },
+          {
+            "key": "field_formation_annee",
+            "label": "Année d'obtention",
+            "name": "annee",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "field_tests",
+        "label": "Tests et Certifications",
+        "name": "tests_certifications",
+        "type": "repeater",
+        "instructions": "Ajoutez vos certifications et résultats de tests",
+        "collapsed": "field_test_nom",
+        "button_label": "Ajouter une certification",
+        "sub_fields": [
+          {
+            "key": "field_test_nom",
+            "label": "Nom du test/certification",
+            "name": "nom",
+            "type": "text",
+            "required": 1
+          },
+          {
+            "key": "field_test_resultat",
+            "label": "Résultat (%)",
+            "name": "resultat",
+            "type": "range",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "default_value": 75
+          },
+          {
+            "key": "field_test_poids",
+            "label": "Poids dans le calcul",
+            "name": "poids",
+            "type": "number",
+            "default_value": 10
+          },
+          {
+            "key": "field_test_date",
+            "label": "Date d'obtention",
+            "name": "date",
+            "type": "date_picker"
+          },
+          {
+            "key": "field_test_url",
+            "label": "Lien vers le certificat",
+            "name": "url",
+            "type": "url"
+          }
+        ]
+      },
+      {
+        "key": "field_langues",
+        "label": "Langues",
+        "name": "langues",
+        "type": "repeater",
+        "instructions": "Listez les langues que vous maîtrisez",
+        "collapsed": "field_langue_nom",
+        "button_label": "Ajouter une langue",
+        "sub_fields": [
+          {
+            "key": "field_langue_nom",
+            "label": "Langue",
+            "name": "langue",
+            "type": "select",
+            "choices": {
+              "francais": "Français",
+              "anglais": "Anglais",
+              "allemand": "Allemand",
+              "espagnol": "Espagnol",
+              "italien": "Italien",
+              "portugais": "Portugais",
+              "chinois": "Chinois",
+              "japonnais": "Japonais",
+              "autre": "Autre"
+            },
+            "required": 1
+          },
+          {
+            "key": "field_langue_niveau",
+            "label": "Niveau",
+            "name": "niveau",
+            "type": "select",
+            "choices": {
+              "debutant": "Débutant",
+              "intermediaire": "Intermédiaire",
+              "courant": "Courant",
+              "bilingue": "Bilingue"
+            },
+            "required": 1
+          }
+        ]
+      },
+      {
+        "key": "field_projets",
+        "label": "Projets Réalisés",
+        "name": "projets",
+        "type": "repeater",
+        "instructions": "Décrivez vos projets marquants",
+        "collapsed": "field_projet_titre",
+        "button_label": "Ajouter un projet",
+        "sub_fields": [
+          {
+            "key": "field_projet_titre",
+            "label": "Titre du projet",
+            "name": "titre",
+            "type": "text",
+            "required": 1
+          },
+          {
+            "key": "field_projet_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea"
+          },
+          {
+            "key": "field_projet_complexite",
+            "label": "Complexité (1-10)",
+            "name": "complexite",
+            "type": "range",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "default_value": 5
+          },
+          {
+            "key": "field_projet_technologies",
+            "label": "Technologies utilisées",
+            "name": "technologies",
+            "type": "checkbox",
+            "choices": {
+              "php": "PHP",
+              "javascript": "JavaScript",
+              "python": "Python",
+              "java": "Java",
+              "react": "React",
+              "vue": "Vue.js",
+              "nodejs": "Node.js",
+              "wordpress": "WordPress",
+              "mysql": "MySQL",
+              "mongodb": "MongoDB",
+              "docker": "Docker",
+              "aws": "AWS",
+              "autre": "Autre"
+            }
+          },
+          {
+            "key": "field_projet_url",
+            "label": "Lien du projet",
+            "name": "url",
+            "type": "url"
+          },
+          {
+            "key": "field_projet_github",
+            "label": "Lien GitHub",
+            "name": "github",
+            "type": "url"
+          }
+        ]
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "user_form",
+          "operator": "==",
+          "value": "all"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": 1,
+    "description": "Champs pour calculer le score d'employabilité"
+  }
+]
